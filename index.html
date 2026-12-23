@@ -48,7 +48,7 @@
         </div>
         <div class="nav-actions">
           <button class="button button-outline button-small" type="button" data-dialog="login">Log in</button>
-          <button class="button button-primary button-small" type="button" data-dialog="trial">Get started</button>
+          <a class="button button-primary button-small" href="#pricing">Get started</a>
         </div>
       </nav>
     </div>
@@ -62,12 +62,12 @@
           <h1 id="hero-title">Run your business <span>in one place.</span></h1>
           <p class="hero-description">Manage clients, projects, quotes, invoices and your money — with a simple, focused tool built for creatives and service businesses.</p>
           <div class="hero-actions">
-            <button class="button button-primary" type="button" data-dialog="trial">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="button button-primary" type="button" data-dialog="trial" data-plan="starter-trial">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></button>
             <button class="button button-outline" type="button" data-dialog="demo"><svg class="icon play-icon"><use href="#i-play"/></svg> See how it works</button>
           </div>
           <ul class="trust-points" aria-label="Plan benefits">
-            <li><svg class="icon"><use href="#i-calendar"/></svg> 14-day free trial</li>
-            <li><svg class="icon"><use href="#i-users"/></svg> 2 users included</li>
+            <li><svg class="icon"><use href="#i-calendar"/></svg> 14-day Starter trial</li>
+            <li><svg class="icon"><use href="#i-users"/></svg> Free plan available</li>
             <li><svg class="icon"><use href="#i-shield"/></svg> Cancel anytime</li>
           </ul>
         </div>
@@ -117,19 +117,72 @@
             <li><button type="button" class="flow-step flow-step-final" data-step="4"><svg class="icon"><use href="#i-check-circle"/></svg><span>Money</span></button></li>
           </ol>
         </div>
-        <article id="pricing" class="pricing-card" aria-labelledby="pricing-title">
-          <h2 id="pricing-title" class="price-label">Simple pricing</h2>
-          <div class="price"><strong>R149</strong><span>/ month</span></div>
-          <ul class="plan-benefits">
-            <li><svg class="icon"><use href="#i-check"/></svg> All core features</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Up to 2 users</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> 14-day free trial</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Cancel anytime</li>
-          </ul>
-          <button class="button button-primary pricing-button" type="button" data-dialog="trial">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></button>
-        </article>
       </div>
       <div class="wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="pricing section-wrap" id="pricing" aria-labelledby="pricing-title">
+      <div class="pricing-intro">
+        <p class="eyebrow">Simple pricing</p>
+        <h2 id="pricing-title">A plan for every stage of <em>your business.</em></h2>
+        <p>Start with the essentials for free, try Starter for 14 days, or unlock more tools with Professional.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pricing-card free-plan" aria-labelledby="free-title">
+          <div class="plan-heading"><h3 id="free-title">Free</h3><span class="plan-tag">Free forever</span></div>
+          <p class="plan-description">For getting started and trying the basics.</p>
+          <div class="price"><strong>R0</strong><span>/ month</span></div>
+          <button class="button button-outline pricing-button" type="button" data-dialog="trial" data-plan="free">Get started free <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="plan-divider"></div>
+          <p class="plan-list-title">Includes</p>
+          <ul class="plan-benefits">
+            <li><svg class="icon"><use href="#i-check"/></svg> 1 user</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Up to 3 clients</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> 3 quotes or invoices in total per month</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Basic invoice status tracking</li>
+          </ul>
+          <p class="plan-note">Project management, money tracking and reports require Starter or Professional.</p>
+        </article>
+
+        <article class="pricing-card starter-plan" aria-labelledby="starter-title">
+          <div class="plan-heading"><h3 id="starter-title">Starter</h3><span class="plan-tag">14-day free trial</span></div>
+          <p class="plan-description">For freelancers and small service businesses.</p>
+          <div class="price"><strong>R149</strong><span>/ month</span></div>
+          <button class="button button-primary pricing-button" type="button" data-dialog="trial" data-plan="starter-trial">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="plan-divider"></div>
+          <p class="plan-list-title">Everything in Free, plus</p>
+          <ul class="plan-benefits">
+            <li><svg class="icon"><use href="#i-check"/></svg> Up to 2 users</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Full client, quote and invoice management</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Projects, tasks and deadlines</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Income and expense tracking</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Basic business reports</li>
+          </ul>
+          <p class="plan-note">Try all Starter features for 14 days.</p>
+        </article>
+
+        <article class="pricing-card professional-plan" aria-labelledby="professional-title">
+          <div class="plan-heading"><h3 id="professional-title">Professional</h3></div>
+          <p class="plan-description">For growing businesses and collaborative teams.</p>
+          <div class="price"><strong>R299</strong><span>/ month</span></div>
+          <button class="button button-outline pricing-button" type="button" data-dialog="trial" data-plan="professional">Choose Professional <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="plan-divider"></div>
+          <p class="plan-list-title">Everything in Starter, plus</p>
+          <ul class="plan-benefits">
+            <li><svg class="icon"><use href="#i-check"/></svg> Up to 5 users</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Recurring invoices</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Automated payment reminders</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Custom invoice branding</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Advanced reports</li>
+          </ul>
+          <p class="plan-note">More tools as your business grows.</p>
+        </article>
+      </div>
+      <div class="trial-info">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <p><strong>14 days of Starter, free.</strong> No payment details required for the trial. Afterwards, choose a paid plan or continue on Free with its limits.</p>
+      </div>
     </section>
 
     <section class="support section-wrap" id="support" aria-labelledby="support-title">
@@ -141,8 +194,9 @@
       <div class="faq">
         <details><summary>Who is Vantrelio built for?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Freelancers, independent creatives, agencies and small service businesses that want to manage their clients, projects and finances together.</p></details>
         <details><summary>Do I need accounting experience?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. Vantrelio is designed around everyday income, expenses, quotes and invoices. It is not intended to replace professional accounting or tax advice.</p></details>
-        <details><summary>Can I work with my business partner?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>The planned subscription includes up to two users per business.</p></details>
-        <details><summary>What happens after the free trial?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>The planned 14-day trial gives you time to explore the core tools. The proposed subscription is R149 per business per month. Live subscriptions will be available at launch.</p></details>
+        <details><summary>Can I work with my business partner?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Starter includes up to two users and Professional includes up to five. Free is for one user.</p></details>
+        <details><summary>Can I use Vantrelio for free permanently?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Yes. The Free plan includes one user, up to three clients, three quotes or invoices in total per month and basic invoice status tracking. Full project management, money tracking and reports are available on paid plans.</p></details>
+        <details><summary>What happens after the free trial?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>The 14-day trial offers full Starter access. When it ends, you can subscribe to Starter at R149/month or Professional at R299/month, or continue on the limited Free plan. There is no automatic charge without choosing a paid plan.</p></details>
       </div>
     </section>
   </main>
@@ -165,9 +219,9 @@
 
   <template id="trial-template">
     <img class="dialog-mark" src="assets/vantrelio-logo.svg" alt="" aria-hidden="true" width="49" height="46">
-    <p class="eyebrow">Get started</p>
+    <p class="eyebrow" id="signup-plan-label">Get started</p>
     <h2 id="trial-title">Your business, simplified.</h2>
-    <p class="dialog-description">Explore the planned 14-day trial. No payment details required for this preview.</p>
+    <p class="dialog-description" id="signup-description">Explore the planned 14-day Starter trial. No payment details required for this preview.</p>
     <div class="preview-notice">Design preview: registration and payments are not connected yet.</div>
     <form class="preview-form" id="trial-form">
       <label for="business-name">Business name</label>

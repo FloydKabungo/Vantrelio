@@ -30,13 +30,17 @@ The product tour features the selected Growth logo and illustrative dashboard, c
 - Mobile navigation expands and collapses.
 - The hero video automatically plays silently and loops unless reduced motion is enabled. The small pause/play button lets visitors control it.
 - See how it works and the five workflow cards open an interactive walkthrough.
-- Get started and Start free trial open a clearly labelled registration preview.
+- Get started navigates to pricing. Free, Starter trial and Professional buttons open distinct, clearly labelled registration previews.
 - Log in opens a preview notice.
 - Support FAQs expand and collapse.
 
 ## Development status
 
-This delivery is the **frontend only**. The signup preview does not transmit or store form values, create accounts, bill users, or start a live trial. The R149/month plan and 14-day trial are proposed product terms. The app screens shown in the video are design concepts with fictional sample data, not live dashboards.
+This delivery is the **frontend only**. The signup preview does not transmit or store form values, create accounts, bill users, or start a live trial. The pricing section presents the proposed launch plans:
+- Free: R0/month, one user, three clients, three quotes/invoices combined each month, basic invoice status tracking.
+- Starter: R149/month, up to two users, full client/quote/invoice/project management, income and expense tracking, basic reports.
+- Professional: R299/month, up to five users, all Starter features plus recurring invoices, reminders, invoice branding and advanced reports.
+- The 14-day trial covers Starter only. Proposed default: no automatic charge; after the trial, users can elect to subscribe or continue on Free subject to its limits. Backend enforcement, account transitions and subscription billing must be implemented before launch. No Business plan is advertised. The app screens shown in the video are design concepts with fictional sample data, not live dashboards.
 
 The next stage is to migrate/reuse the HTML and design styles in the planned React/TypeScript app, add Firebase authentication and a database, and integrate subscription billing. Complete trademark clearance before finalising public branding.
 

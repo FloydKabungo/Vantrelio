@@ -24,6 +24,7 @@ function setMenu(isOpen) {
 }
 
 menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('open')));
+navigation.querySelector('.nav-actions a[href="#pricing"]').addEventListener('click', () => setMenu(false));
 navLinks.forEach(link => link.addEventListener('click', () => {
   navLinks.forEach(item => {
     const active = item === link;
@@ -84,7 +85,13 @@ function renderDemo() {
     : 'Next step <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
 }
 
-function openDialog(type, step = 0) {
+const signupPlans = {
+  'free': { label: 'Free plan · R0/month', title: 'Get started for free.', description: 'One user, up to three clients, and three quotes or invoices combined each month. No payment required.' },
+  'starter-trial': { label: 'Starter · 14-day free trial', title: 'Explore Starter for 14 days.', description: 'Get full Starter access during your free trial. Afterwards, choose a paid plan or use the limited Free plan. No automatic charge.' },
+  'professional': { label: 'Professional · R299/month', title: 'Get more with Professional.', description: 'Up to five users, recurring invoices, automated reminders, custom invoice branding and advanced reports. This is a subscription preview; no payment will be taken.' }
+};
+
+function openDialog(type, step = 0, plan = 'starter-trial') {
   const template = document.querySelector('#' + type + '-template');
   if (!template) return;
   if (!dialog.open) {
@@ -106,6 +113,10 @@ function openDialog(type, step = 0) {
     });
   }
   if (type === 'trial') {
+    const selectedPlan = signupPlans[plan] || signupPlans['starter-trial'];
+    dialogContent.querySelector('#signup-plan-label').textContent = selectedPlan.label;
+    dialogContent.querySelector('#dialog-title').textContent = selectedPlan.title;
+    dialogContent.querySelector('#signup-description').textContent = selectedPlan.description;
     dialogContent.querySelector('#trial-form').addEventListener('submit', event => {
       event.preventDefault();
       dialogContent.innerHTML = `
@@ -126,7 +137,7 @@ function openDialog(type, step = 0) {
 document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-dialog]');
   const step = event.target.closest('[data-step]');
-  if (trigger) openDialog(trigger.dataset.dialog);
+  if (trigger) openDialog(trigger.dataset.dialog, 0, trigger.dataset.plan || 'starter-trial');
   if (step) openDialog('demo', Number(step.dataset.step));
   if (event.target.closest('.dialog-close, [data-close-dialog]')) dialog.close();
   if (event.target === dialog) dialog.close();
