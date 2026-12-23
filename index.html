@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Manage your clients, projects, quotes, invoices and money in one place with Vantrelio. Business management built for service businesses.">
+  <title>Vantrelio — Business management, simplified.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Reusable, original interface icons. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m10 7 7 5-7 5Z" fill="white" stroke="none"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 3.2a4 4 0 0 1 0 7.6M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="10" cy="7" r="4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5h6l2 3h10v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7 17 3l2 6M5 7h15a2 2 0 0 1 2 2v11H5a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3Z"/><path d="M22 12h-5a3 3 0 0 0 0 6h5"/><circle cx="17.5" cy="15" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-5m7 5V9m7 11V3" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="home">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Vantrelio home">
+        <img class="brand-mark" src="assets/vantrelio-logo.svg" alt="" aria-hidden="true" width="44" height="41"><span>Vantrelio</span>
+      </a>
+      <span class="brand-parent">A product by NextGen Creatives</span>
+
+      <button class="mobile-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <div class="nav-links">
+          <a class="nav-link active" href="#home" aria-current="location">Home</a>
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#pricing">Pricing</a>
+          <a class="nav-link" href="#businesses">For Businesses</a>
+          <a class="nav-link" href="#support">Support</a>
+        </div>
+        <div class="nav-actions">
+          <button class="button button-outline button-small" type="button" data-dialog="login">Log in</button>
+          <button class="button button-primary button-small" type="button" data-dialog="trial">Get started</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Business management for service businesses</p>
+          <h1 id="hero-title">Run your business <span>in one place.</span></h1>
+          <p class="hero-description">Manage clients, projects, quotes, invoices and your money — with a simple, focused tool built for creatives and service businesses.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-dialog="trial">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="button button-outline" type="button" data-dialog="demo"><svg class="icon play-icon"><use href="#i-play"/></svg> See how it works</button>
+          </div>
+          <ul class="trust-points" aria-label="Plan benefits">
+            <li><svg class="icon"><use href="#i-calendar"/></svg> 14-day free trial</li>
+            <li><svg class="icon"><use href="#i-users"/></svg> 2 users included</li>
+            <li><svg class="icon"><use href="#i-shield"/></svg> Cancel anytime</li>
+          </ul>
+        </div>
+        <div class="hero-art" role="img" aria-label="Vantrelio's dashboard concept displayed on a laptop beside a purple mug and green plant.">
+          <img src="assets/brand-scene.png" alt="" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="features section-wrap" id="features" aria-labelledby="features-title">
+      <div class="feature-intro">
+        <div>
+          <p class="eyebrow">Why Vantrelio</p>
+          <h2 id="features-title">Everything you need to<br class="desktop-break"> keep <em>work and money</em> moving.</h2>
+        </div>
+        <div class="hand-note" aria-hidden="true">Built for service<br> businesses
+          <svg width="36" height="29" viewBox="0 0 36 29" fill="none"><path d="M33 3C22 6 12 14 5 24m0 0 13-3M5 24l3-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><svg class="feature-icon"><use href="#i-users"/></svg><h3>Clients</h3><p>Keep your customers and contacts organised.</p></article>
+        <article class="feature-card"><svg class="feature-icon"><use href="#i-file"/></svg><h3>Quotes &amp; Invoices</h3><p>Create, send and track professional quotes and invoices.</p></article>
+        <article class="feature-card"><svg class="feature-icon"><use href="#i-folder"/></svg><h3>Projects</h3><p>Manage work, tasks and deadlines with ease.</p></article>
+        <article class="feature-card"><svg class="feature-icon"><use href="#i-wallet"/></svg><h3>Money</h3><p>Track income, expenses and recurring costs.</p></article>
+        <article class="feature-card"><svg class="feature-icon"><use href="#i-chart"/></svg><h3>Reports</h3><p>See how your business is doing with clear, cash-based summaries.</p></article>
+      </div>
+    </section>
+
+    <section class="workflow" id="businesses" aria-labelledby="workflow-title">
+      <div class="workflow-inner">
+        <div class="clipboard-art" role="img" aria-label="A notebook checklist showing the workflow from client to paid invoice."><img src="assets/brand-scene.png" alt="" loading="lazy"></div>
+        <div class="flow-copy">
+          <p class="eyebrow">The flow</p>
+          <h2 id="workflow-title">From client to payment,<br> without the admin stress.</h2>
+          <ol class="flow-steps" aria-label="Five business steps">
+            <li><button type="button" class="flow-step" data-step="0"><svg class="icon"><use href="#i-users"/></svg><span>Client</span></button><svg class="flow-arrow icon"><use href="#i-arrow"/></svg></li>
+            <li><button type="button" class="flow-step" data-step="1"><svg class="icon"><use href="#i-file"/></svg><span>Quote</span></button><svg class="flow-arrow icon"><use href="#i-arrow"/></svg></li>
+            <li><button type="button" class="flow-step" data-step="2"><svg class="icon"><use href="#i-folder"/></svg><span>Project</span></button><svg class="flow-arrow icon"><use href="#i-arrow"/></svg></li>
+            <li><button type="button" class="flow-step" data-step="3"><svg class="icon"><use href="#i-file"/></svg><span>Invoice</span></button><svg class="flow-arrow icon"><use href="#i-arrow"/></svg></li>
+            <li><button type="button" class="flow-step flow-step-final" data-step="4"><svg class="icon"><use href="#i-check-circle"/></svg><span>Money</span></button></li>
+          </ol>
+        </div>
+        <article id="pricing" class="pricing-card" aria-labelledby="pricing-title">
+          <h2 id="pricing-title" class="price-label">Simple pricing</h2>
+          <div class="price"><strong>R149</strong><span>/ month</span></div>
+          <ul class="plan-benefits">
+            <li><svg class="icon"><use href="#i-check"/></svg> All core features</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Up to 2 users</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> 14-day free trial</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Cancel anytime</li>
+          </ul>
+          <button class="button button-primary pricing-button" type="button" data-dialog="trial">Start free trial <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+      <div class="wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="support section-wrap" id="support" aria-labelledby="support-title">
+      <div class="support-heading">
+        <p class="eyebrow">Support</p>
+        <h2 id="support-title">A few things you might be wondering.</h2>
+        <p>Simple answers before you get started.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Who is Vantrelio built for?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Freelancers, independent creatives, agencies and small service businesses that want to manage their clients, projects and finances together.</p></details>
+        <details><summary>Do I need accounting experience?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. Vantrelio is designed around everyday income, expenses, quotes and invoices. It is not intended to replace professional accounting or tax advice.</p></details>
+        <details><summary>Can I work with my business partner?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>The planned subscription includes up to two users per business.</p></details>
+        <details><summary>What happens after the free trial?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>The planned 14-day trial gives you time to explore the core tools. The proposed subscription is R149 per business per month. Live subscriptions will be available at launch.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="#home" aria-label="Vantrelio home"><img class="brand-mark" src="assets/vantrelio-logo.svg" alt="" aria-hidden="true" width="44" height="41"><span>Vantrelio</span></a>
+      <p>A product by NextGen Creatives</p>
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#support">Support</a>
+      <small>© <span id="year">2026</span> NextGen Creatives</small>
+    </div>
+  </footer>
+
+  <dialog id="site-dialog" class="site-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" aria-label="Close dialogue"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <template id="trial-template">
+    <img class="dialog-mark" src="assets/vantrelio-logo.svg" alt="" aria-hidden="true" width="49" height="46">
+    <p class="eyebrow">Get started</p>
+    <h2 id="trial-title">Your business, simplified.</h2>
+    <p class="dialog-description">Explore the planned 14-day trial. No payment details required for this preview.</p>
+    <div class="preview-notice">Design preview: registration and payments are not connected yet.</div>
+    <form class="preview-form" id="trial-form">
+      <label for="business-name">Business name</label>
+      <input id="business-name" type="text" autocomplete="organization" placeholder="Your business" required maxlength="120">
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="200">
+      <button class="button button-primary" type="submit">Preview next step <svg class="icon"><use href="#i-arrow"/></svg></button>
+    </form>
+    <p class="form-note">Information entered here is not sent or stored.</p>
+  </template>
+  <template id="login-template">
+    <img class="dialog-mark" src="assets/vantrelio-logo.svg" alt="" aria-hidden="true" width="49" height="46">
+    <p class="eyebrow">Welcome back</p>
+    <h2 id="login-title">Log in to Vantrelio</h2>
+    <p class="dialog-description">The account portal will be connected when the app backend is ready. This is the public landing page design preview.</p>
+    <button class="button button-primary" type="button" data-dialog="demo">Explore the product <svg class="icon"><use href="#i-arrow"/></svg></button>
+  </template>
+  <template id="demo-template">
+    <p class="eyebrow">See how it works</p>
+    <h2 id="demo-title">From client to payment</h2>
+    <p class="dialog-description">Explore the five steps in the Vantrelio workflow.</p>
+    <div class="demo-tabs" role="group" aria-label="Workflow steps"></div>
+    <div class="demo-panel" aria-live="polite"></div>
+    <div class="demo-actions"><button class="button button-outline demo-prev" type="button">Previous</button><button class="button button-primary demo-next" type="button">Next step <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </template>
+</body>
+</html>
