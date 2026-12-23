@@ -140,3 +140,48 @@ dialog.addEventListener('close', () => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+
+/* Autoplay only when motion is welcome. The button always reflects actual playback. */
+const heroVideo = document.querySelector('#hero-video');
+const videoToggle = document.querySelector('#video-toggle');
+if (heroVideo && videoToggle) {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = false;
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+
+  function reflectPlayback() {
+    const playing = !heroVideo.paused && !heroVideo.ended;
+    const label = playing ? 'Pause product preview' : 'Play product preview';
+    videoToggle.classList.toggle('is-playing', playing);
+    videoToggle.setAttribute('aria-label', label);
+    videoToggle.title = label;
+  }
+
+  function playVideo() {
+    heroVideo.play().catch(reflectPlayback);
+  }
+
+  videoToggle.hidden = false;
+  reflectPlayback();
+  heroVideo.addEventListener('play', reflectPlayback);
+  heroVideo.addEventListener('pause', reflectPlayback);
+  heroVideo.addEventListener('ended', reflectPlayback);
+  heroVideo.addEventListener('error', () => { videoToggle.hidden = true; });
+  videoToggle.addEventListener('click', () => {
+    if (heroVideo.paused) {
+      userPaused = false;
+      playVideo();
+    } else {
+      userPaused = true;
+      heroVideo.pause();
+    }
+  });
+
+  motionPreference.addEventListener('change', () => {
+    if (motionPreference.matches) heroVideo.pause();
+    else if (!userPaused) playVideo();
+  });
+  if (!motionPreference.matches) playVideo();
+}

@@ -71,8 +71,15 @@
             <li><svg class="icon"><use href="#i-shield"/></svg> Cancel anytime</li>
           </ul>
         </div>
-        <div class="hero-art" role="img" aria-label="Vantrelio's dashboard concept displayed on a laptop beside a purple mug and green plant.">
-          <img src="assets/brand-scene.png" alt="" fetchpriority="high">
+        <div class="hero-art hero-video-stage" aria-label="Animated Vantrelio product concept: dashboard, clients, invoices and payments">
+          <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true">
+            <source src="assets/hero-video.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+          <button class="video-toggle" id="video-toggle" type="button" aria-label="Play product preview" title="Play product preview" hidden>
+            <svg viewBox="0 0 24 24" class="icon video-icon-play" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 24 24" class="icon video-icon-pause" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </button>
         </div>
       </div>
     </section>
