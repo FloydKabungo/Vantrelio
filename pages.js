@@ -1,0 +1,16 @@
+'use strict';
+const menu=document.querySelector('.mobile-toggle'),nav=document.querySelector('#navigation');
+function toggleMenu(open){if(!menu||!nav)return;nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.querySelector('use')?.setAttribute('href',open?'#i-close':'#i-menu')}
+menu?.addEventListener('click',()=>toggleMenu(!nav.classList.contains('open')));
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.contains('open')){toggleMenu(false);menu.focus()}});
+window.matchMedia('(min-width: 901px)').addEventListener('change',e=>{if(e.matches)toggleMenu(false)});
+const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
+const search=document.querySelector('#faq-search'),filterButtons=[...document.querySelectorAll('[data-filter]')],articles=[...document.querySelectorAll('[data-topic]')];
+let topic='All topics';function filterArticles(){const q=(search?.value||'').trim().toLowerCase();let count=0;articles.forEach(article=>{const show=(topic==='All topics'||article.dataset.topic===topic)&&article.textContent.toLowerCase().includes(q);article.hidden=!show;if(show)count++});const counter=document.querySelector('#result-count');if(counter)counter.textContent=count+' article'+(count===1?'':'s');const empty=document.querySelector('#no-results');if(empty)empty.hidden=count!==0}
+search?.addEventListener('input',filterArticles);filterButtons.forEach(button=>button.addEventListener('click',()=>{topic=button.dataset.filter;filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filterArticles()}));
+document.querySelectorAll('[data-preview-form]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();const feedback=form.querySelector('.form-feedback');feedback.textContent='Preview complete. Nothing has been sent or stored. This feature will be connected when the backend is ready.';feedback.hidden=false;form.reset()}));
+const plans={'free':['Start with the limited Free plan. No payment required.','Create free account'],'starter-trial':['Try all Starter features for 14 days. No payment details needed.','Start free trial'],'professional':['Professional is R299 per month. No separate free trial. No payment will be taken in this preview.','Continue with Professional']};
+const planButtons=[...document.querySelectorAll('[data-plan-option]')];function selectPlan(key){if(!Object.hasOwn(plans,key))key='starter-trial';planButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.planOption===key)));document.querySelector('#plan-summary').textContent=plans[key][0];document.querySelector('#signup-submit').textContent=plans[key][1];}
+if(planButtons.length){selectPlan(new URLSearchParams(location.search).get('plan'));planButtons.forEach(b=>b.addEventListener('click',()=>selectPlan(b.dataset.planOption)))}
+const password=document.querySelector('#password'),show=document.querySelector('#show-password');show?.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';show.textContent=visible?'Hide':'Show';show.setAttribute('aria-label',visible?'Hide password':'Show password')});

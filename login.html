@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5c15ba"><title>Log in | Vantrelio</title>
+<link rel="icon" href="assets/vantrelio-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="login.css">
+<script src="login.js" defer></script>
+</head>
+<body>
+<main class="layout">
+<section class="auth">
+<header><a class="brand" href="index.html"><img src="assets/vantrelio-logo.svg" alt=""><span>Vantrelio</span></a><a class="back" href="index.html">← &nbsp; Back to home</a></header>
+<div class="form-wrap">
+<div class="intro"><h1 id="heading">Welcome back.</h1><p id="intro">Log in to your workspace and pick up where you left off.</p></div>
+<form id="auth-form">
+<div class="field" id="name-field" hidden><label for="name">Full name</label><input id="name" name="name" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@yourbusiness.co.za"></div>
+<div class="field" id="password-field"><label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button type="button" class="eye" id="toggle" aria-label="Show password"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<div class="options" id="options"><label class="remember"><input type="checkbox" name="remember"> Keep me signed in</label><button type="button" class="text-link" data-mode="reset">Forgot password?</button></div>
+<button type="submit" id="submit" class="primary">Log in <span aria-hidden="true">→</span></button>
+<p id="notice" role="status" hidden></p>
+</form>
+<p class="switch" id="switch">New to Vantrelio? <a class="text-link" href="get-started.html">Create an account</a></p>
+</div>
+<footer><span>© 2026 Vantrelio · NextGen Creatives</span><a href="support.html">Need help?</a></footer>
+</section>
+<aside class="showcase" aria-label="Vantrelio workspace preview">
+<div class="shape" aria-hidden="true"></div>
+<div class="panel-brand"><img src="assets/vantrelio-logo.svg" alt=""> <span>YOUR BUSINESS WORKSPACE</span></div>
+<div class="panel-copy"><h2>Less admin.<br>More business.</h2><p>Clients, projects, invoices and money.<br>Everything working together, in one place.</p></div>
+<div class="workspace">
+<div class="ws-side"><div class="ws-logo"><img src="assets/vantrelio-logo.svg" alt=""> Vantrelio</div><div class="nav-caption">WORKSPACE</div><div class="active">▦ &nbsp; Overview</div><div>♙ &nbsp; Clients</div><div>▱ &nbsp; Projects</div><div>▤ &nbsp; Invoices & quotes</div><div>▰ &nbsp; Money</div><div>▥ &nbsp; Reports</div></div>
+<div class="ws-main"><div class="ws-top"><b>Overview</b><span class="avatar">S</span></div><h3>Good morning.</h3><p>Here is how your business is doing.</p><div class="metrics"><div><span>Money received</span><b>R15,000</b></div><div><span>Expenses</span><b>R4,500</b></div><div><span>Net cash flow</span><b>R10,500</b></div></div><div class="chart"><div class="chart-header"><b>Cash flow</b><span>This month</span></div><div class="chart-body"><div class="axis"><span>R15k</span><span>R10k</span><span>R5k</span><span>R0</span></div><div class="bars"><div><i style="--height:28%"></i><i style="--height:12%"></i></div><div><i style="--height:51%"></i><i style="--height:20%"></i></div><div><i style="--height:73%"></i><i style="--height:30%"></i></div><div><i style="--height:94%"></i><i style="--height:38%"></i></div></div></div><div class="chart-labels"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div></div></div>
+</div>
+<div class="confirmation"><span class="tick">✓</span><div><strong>Invoice paid</strong><small>Payment received · R3,500</small></div><b>+R3,500</b></div>
+<div class="panel-footer">A product by NextGen Creatives<span>Built for service businesses.</span></div>
+</aside>
+</main>
+</body></html>

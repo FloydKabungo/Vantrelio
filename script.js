@@ -24,7 +24,7 @@ function setMenu(isOpen) {
 }
 
 menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('open')));
-navigation.querySelector('.nav-actions a[href="#pricing"]').addEventListener('click', () => setMenu(false));
+navigation.querySelectorAll('.nav-actions a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 navLinks.forEach(link => link.addEventListener('click', () => {
   navLinks.forEach(item => {
     const active = item === link;
@@ -33,17 +33,6 @@ navLinks.forEach(link => link.addEventListener('click', () => {
   });
   setMenu(false);
 }));
-function syncNavToHash() {
-  const hash = location.hash || '#home';
-  navLinks.forEach(link => {
-    const active = link.getAttribute('href') === hash;
-    link.classList.toggle('active', active);
-    if (active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('hashchange', syncNavToHash);
-syncNavToHash();
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('open')) {
     setMenu(false);
@@ -85,13 +74,7 @@ function renderDemo() {
     : 'Next step <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
 }
 
-const signupPlans = {
-  'free': { label: 'Free plan · R0/month', title: 'Get started for free.', description: 'One user, up to three clients, and three quotes or invoices combined each month. No payment required.' },
-  'starter-trial': { label: 'Starter · 14-day free trial', title: 'Explore Starter for 14 days.', description: 'Get full Starter access during your free trial. Afterwards, choose a paid plan or use the limited Free plan. No automatic charge.' },
-  'professional': { label: 'Professional · R299/month', title: 'Get more with Professional.', description: 'Up to five users, recurring invoices, automated reminders, custom invoice branding and advanced reports. This is a subscription preview; no payment will be taken.' }
-};
-
-function openDialog(type, step = 0, plan = 'starter-trial') {
+function openDialog(type, step = 0) {
   const template = document.querySelector('#' + type + '-template');
   if (!template) return;
   if (!dialog.open) {
@@ -108,24 +91,8 @@ function openDialog(type, step = 0, plan = 'starter-trial') {
       renderDemo();
     });
     dialogContent.querySelector('.demo-next').addEventListener('click', () => {
-      if (currentStep === steps.length - 1) openDialog('trial');
+      if (currentStep === steps.length - 1) window.location.href = 'get-started.html?plan=starter-trial';
       else { currentStep++; renderDemo(); }
-    });
-  }
-  if (type === 'trial') {
-    const selectedPlan = signupPlans[plan] || signupPlans['starter-trial'];
-    dialogContent.querySelector('#signup-plan-label').textContent = selectedPlan.label;
-    dialogContent.querySelector('#dialog-title').textContent = selectedPlan.title;
-    dialogContent.querySelector('#signup-description').textContent = selectedPlan.description;
-    dialogContent.querySelector('#trial-form').addEventListener('submit', event => {
-      event.preventDefault();
-      dialogContent.innerHTML = `
-        <img class="dialog-mark" src="assets/vantrelio-logo.svg" alt="" aria-hidden="true" width="49" height="46">
-        <h2 id="dialog-title">Preview complete.</h2>
-        <p class="dialog-description">This is how the first registration step will look. Nothing has been sent or stored, and no account has been created.</p>
-        <button class="button button-primary" type="button" data-close-dialog>Back to Vantrelio</button>
-      `;
-      dialogContent.querySelector('[data-close-dialog]').focus();
     });
   }
   if (!dialog.open) dialog.showModal();
@@ -137,7 +104,7 @@ function openDialog(type, step = 0, plan = 'starter-trial') {
 document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-dialog]');
   const step = event.target.closest('[data-step]');
-  if (trigger) openDialog(trigger.dataset.dialog, 0, trigger.dataset.plan || 'starter-trial');
+  if (trigger) openDialog(trigger.dataset.dialog, 0);
   if (step) openDialog('demo', Number(step.dataset.step));
   if (event.target.closest('.dialog-close, [data-close-dialog]')) dialog.close();
   if (event.target === dialog) dialog.close();
