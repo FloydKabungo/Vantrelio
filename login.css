@@ -5,3 +5,5 @@
 @media(min-width:1100px){.workspace{margin-top:48px}.showcase{padding:45px 48px 31px}.panel-copy{margin-top:clamp(45px,6vh,75px)}.ws-main{padding:15px 17px 18px}.workspace{min-height:320px}.chart-body{height:95px}.ws-side{padding:18px 12px}.metrics{gap:8px}}
 @media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr);padding:0}.auth{min-height:100svh;padding:25px 32px 22px}.showcase{display:none}.form-wrap{padding:45px 0}}
 @media(max-width:480px){.auth{padding:20px 23px 20px}.brand{font-size:23px}.brand img{width:35px;height:35px}.back{font-size:12px}.intro h1{font-size:40px}.options{font-size:12px}footer{font-size:10px}.form-wrap{padding:35px 0}.intro p{margin-bottom:27px}}
+
+.demo-entry{margin-top:15px;text-align:center}.demo-link{display:block;padding:13px;border:1px solid #d8cfe3;border-radius:10px;color:#5c15ba;font-size:14px;font-weight:750}.demo-link:hover{background:#f6f0ff}.demo-entry small{display:block;color:#786e86;font-size:11px;margin-top:7px}

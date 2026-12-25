@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5c15ba"><title>Overview | Vantrelio</title>
+<link rel="icon" href="assets/vantrelio-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="dashboard.css"><script src="dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace-main">Skip to content</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="dashboard.html"><img src="assets/vantrelio-logo.svg" alt=""><span>Vantrelio</span></a>
+<div class="workspace-profile"><span class="workspace-avatar">N</span><div><strong>NextGen Creatives</strong><small>Demo workspace</small></div></div>
+<nav aria-label="Workspace" class="side-nav">
+<p>WORKSPACE</p>
+<button class="nav-item active" data-page="overview"><span data-icon="home"></span>Overview</button>
+<button class="nav-item" data-page="clients"><span data-icon="users"></span>Clients</button>
+<button class="nav-item" data-page="projects"><span data-icon="folder"></span>Projects</button>
+<button class="nav-item" data-page="invoices"><span data-icon="file"></span>Invoices & quotes</button>
+<button class="nav-item" data-page="money"><span data-icon="wallet"></span>Money</button>
+<button class="nav-item" data-page="reports"><span data-icon="chart"></span>Reports</button>
+<p class="manage-label">MANAGE</p>
+<button class="nav-item" data-page="settings"><span data-icon="settings"></span>Settings</button>
+<a class="nav-item" href="support.html"><span data-icon="help"></span>Help & support</a>
+</nav>
+<div class="sidebar-bottom"><div class="plan-box"><div class="plan-top"><span data-icon="spark"></span><strong>Starter preview</strong></div><p>Explore the complete workspace with sample data.</p><a href="pricing.html">View plans <span>→</span></a></div><a class="nav-item exit" href="login.html"><span data-icon="logout"></span>Exit demo</a><small> A product by NextGen Creatives</small></div>
+</aside>
+<div id="sidebar-overlay" hidden></div>
+<div class="workspace">
+<header class="topbar"><div class="breadcrumb"><button id="menu" type="button" class="icon-btn" aria-label="Open navigation" aria-expanded="false" data-icon="menu"></button><span>Workspace</span><span class="separator">/</span><strong id="breadcrumb-page">Overview</strong></div><div class="header-actions"><span class="demo-badge"><span></span>Demo workspace</span><button class="icon-btn notification" id="notifications" aria-label="View notifications" data-icon="bell"></button><button id="profile" class="profile-btn" aria-label="Account menu"><span class="avatar">F</span><span class="profile-name"><strong>Floyd</strong><small>Business owner</small></span><span data-icon="chevron"></span></button></div>
+<div class="popover" id="header-popover" hidden></div></header>
+<main id="workspace-main" tabindex="-1"></main>
+<footer class="app-footer"><span>Vantrelio · Business management, simplified.</span><span>Sample data · Changes last until refresh</span></footer>
+</div>
+</div>
+<dialog id="editor-dialog" aria-labelledby="editor-title"><div class="dialog-head"><h2 id="editor-title">Add item</h2><button class="icon-btn" id="close-dialog" aria-label="Close dialog" data-icon="x"></button></div><div id="editor-content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

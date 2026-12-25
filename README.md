@@ -11,3 +11,6 @@ Extract the ZIP into a new folder or copy its contents into your existing Vantre
 - get-started.html — plan-aware registration preview
 
 All navigation uses relative file links, including the Home, Log in and Get started buttons. No backend, account creation, email delivery, payment processing or plan enforcement is connected. Forms prevent actual submission and display preview messages. Product images are conceptual examples, not live application screens. Pricing is unchanged from the prior approved version.
+
+## Signed-in workspace preview
+Open login.html and choose Open demo workspace, or open dashboard.html directly. No real credentials are required. Overview, clients, projects, invoices and quotes, money, reports and settings are interactive sample views. You can add records, mark sample payments paid, update progress and export sample transactions. All changes are held in memory and reset on refresh. Actual authentication, database and authorization, billing and enforcing plan limits remain unimplemented. Do not use the demo to enter real customer or financial details.
